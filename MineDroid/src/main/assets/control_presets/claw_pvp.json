@@ -553,7 +553,7 @@
           "joystickStyleId": "741af7c4091a",
           "deadZoneRatio": 0.16,
           "lockThreshold": 0.3,
-          "canLock": true,
+          "canLock": false,
           "triggerMode": "touch",
           "directionEvents": {
             "north": [

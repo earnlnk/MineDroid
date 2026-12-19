@@ -40,17 +40,25 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.earnlnk.minedroid.BuildConfig
 import com.earnlnk.minedroid.R
-import com.earnlnk.minedroid.projectInfoSources
+import com.earnlnk.minedroid.path.GLOBAL_CLIENT
+import com.earnlnk.minedroid.path.GLOBAL_JSON
 import com.earnlnk.minedroid.ui.components.MarqueeText
 import com.earnlnk.minedroid.ui.components.SimpleListDialog
 import com.earnlnk.minedroid.ui.screens.content.elements.DisabledAlpha
 import com.earnlnk.minedroid.ui.upgrade.UpgradeDialog
 import com.earnlnk.minedroid.ui.upgrade.UpgradeFilesDialog
+import com.earnlnk.minedroid.upgrade.GithubRelease
 import com.earnlnk.minedroid.upgrade.RemoteData
 import com.earnlnk.minedroid.upgrade.TooFrequentOperationException
 import com.earnlnk.minedroid.upgrade.UpgradePrefs
+import com.earnlnk.minedroid.upgrade.isNewerVersion
 import com.earnlnk.minedroid.utils.logging.Logger
-import com.earnlnk.minedroid.utils.network.fetchJsonFromSources
+import io.ktor.client.plugins.ClientRequestException
+import io.ktor.client.request.get
+import io.ktor.client.request.header
+import io.ktor.client.statement.bodyAsText
+import io.ktor.http.HttpHeaders
+import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -60,6 +68,8 @@ import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
 
 private const val TAG = "LauncherUpgradeVM"
+private const val GITHUB_LATEST_RELEASE_URL =
+    "https://api.github.com/repos/earnlnk/MineDroid/releases/latest"
 
 sealed interface LauncherUpgradeOperation {
     data object None : LauncherUpgradeOperation
@@ -105,35 +115,33 @@ class LauncherUpgradeViewModel: ViewModel() {
     }
 
     /**
-     * 在启动时，快速完成所有的检查
+     * Checks GitHub Releases API on every cold app open.
+     * Guards against concurrent duplicate requests with [checkMutex.tryLock].
+     * Silent on offline, HTTP 404/403/429, or when already up to date.
      */
     fun checkOnAppStart(
         onIsLatest: suspend () -> Unit = {}
     ) {
         viewModelScope.launch {
-            if (
-                isWithinRateLimit(
-                    time = TimeUnit.HOURS.toMillis(1L),
-                    lastCheckTime = UpgradePrefs.lastUpgradeCheck
-                )
-            ) {
-                Logger.info(TAG, "App start check: Within rate limit, skipping")
+            if (!checkMutex.tryLock()) {
+                Logger.info(TAG, "App start check: Already in progress, skipping")
                 return@launch
             }
-
-            val data = fetchRemoteData()
-            if (data != null) {
+            try {
+                val release = fetchLatestGithubRelease() ?: return@launch
                 checkForUpgrade(
-                    data = data,
-                    lastIgnored = UpgradePrefs.lastIgnoredVersion,
-                    ignoreDismissedVersions = true, //启动时检查忽略用户已忽略的版本
+                    release = release,
+                    lastIgnoredTag = UpgradePrefs.lastIgnoredReleaseTag,
+                    ignoreDismissedVersions = true,
                     onUpgrade = { data ->
                         operation = LauncherUpgradeOperation.Upgrade(data)
                     },
                     onIsLatest = onIsLatest
                 )
+                updateLastCheckTime()
+            } finally {
+                checkMutex.unlock()
             }
-            updateLastCheckTime()
         }
     }
 
@@ -156,71 +164,92 @@ class LauncherUpgradeViewModel: ViewModel() {
 
             onInProgress()
 
-            val data = fetchRemoteData()
-            if (data != null) {
+            val release = fetchLatestGithubRelease()
+            updateLastCheckTime()
+            if (release != null) {
                 checkForUpgrade(
-                    data = data,
-                    lastIgnored = UpgradePrefs.lastIgnoredVersion,
+                    release = release,
+                    lastIgnoredTag = UpgradePrefs.lastIgnoredReleaseTag,
                     ignoreDismissedVersions = false,
                     onUpgrade = { data ->
                         operation = LauncherUpgradeOperation.Upgrade(data)
                     },
                     onIsLatest = onIsLatest
                 )
+                true
+            } else {
+                false
             }
-            updateLastCheckTime()
-            data != null
         }
     }
 
     /**
-     * 从远端获取最新的启动器信息
+     * Fetches the latest published release from GitHub Releases API using [GLOBAL_CLIENT] and [GLOBAL_JSON].
+     * Returns `null` on offline, HTTP 404/403/429, or parsing errors.
      */
-    private suspend fun fetchRemoteData(): RemoteData? {
+    private suspend fun fetchLatestGithubRelease(): GithubRelease? {
         return withContext(Dispatchers.IO) {
-            runCatching {
-                fetchJsonFromSources(
-                    sources = projectInfoSources("v2/latest_version_md.json"),
-                    deserializer = RemoteData.serializer()
-                )
-            }.getOrElse { e ->
-                if (e is CancellationException) throw e
-                Logger.warning(TAG, "Failed to check for launcher upgrade!", e)
+            try {
+                val body = GLOBAL_CLIENT.get(GITHUB_LATEST_RELEASE_URL) {
+                    header(HttpHeaders.Accept, "application/vnd.github+json")
+                }.bodyAsText()
+                val release = GLOBAL_JSON.decodeFromString(GithubRelease.serializer(), body)
+                if (release.draft || release.prerelease) {
+                    Logger.info(TAG, "Latest GitHub release is draft/prerelease (${release.tagName}), ignoring")
+                    null
+                } else {
+                    release
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: ClientRequestException) {
+                when (e.response.status) {
+                    HttpStatusCode.NotFound,
+                    HttpStatusCode.Forbidden,
+                    HttpStatusCode.TooManyRequests -> {
+                        Logger.info(TAG, "GitHub release check returned HTTP ${e.response.status.value}, skipping silently")
+                    }
+                    else -> {
+                        Logger.warning(TAG, "GitHub release check failed with HTTP ${e.response.status.value}", e)
+                    }
+                }
+                null
+            } catch (e: Exception) {
+                Logger.warning(TAG, "Failed to check GitHub Releases for launcher upgrade", e)
                 null
             }
         }
     }
 
     /**
-     * 检查启动器是否需要更新
-     * @param lastIgnored 上次弹出更新弹窗时，用户所忽略的版本号
-     * @param ignoreDismissedVersions 是否忽略用户已忽略的版本
-     * @param onUpgrade 发现需要更新时调用
-     * @param onIsLatest 当前已是最新版本时
+     * Compares [release.tagName] against [BuildConfig.VERSION_NAME] using numeric semver segments.
      */
     private suspend fun checkForUpgrade(
-        data: RemoteData,
-        lastIgnored: Int?,
+        release: GithubRelease,
+        lastIgnoredTag: String?,
         ignoreDismissedVersions: Boolean,
         onUpgrade: suspend (RemoteData) -> Unit,
         onIsLatest: suspend () -> Unit = {}
     ) {
-        val currentVersionCode = BuildConfig.VERSION_CODE
-        if (currentVersionCode < data.code) {
-            //启动器为旧版本
-            when {
-                ignoreDismissedVersions && lastIgnored == data.code -> {
-                    //忽略这次更新
-                    Logger.info(TAG, "Launcher update detected: $currentVersionCode -> ${data.code}, but ignored by user")
-                }
-                else -> {
-                    //弹出更新弹窗
-                    Logger.info(TAG, "Launcher update detected: $currentVersionCode -> ${data.code}, dialog shown to user")
-                    onUpgrade(data)
-                }
+        val currentVersion = BuildConfig.VERSION_NAME
+        if (isNewerVersion(remoteTag = release.tagName, currentVersion = currentVersion)) {
+            if (ignoreDismissedVersions && lastIgnoredTag == release.tagName) {
+                Logger.info(
+                    TAG,
+                    "Launcher update detected: $currentVersion -> ${release.tagName}, but ignored by user"
+                )
+            } else {
+                Logger.info(
+                    TAG,
+                    "Launcher update detected: $currentVersion -> ${release.tagName}, dialog shown to user"
+                )
+                onUpgrade(release.toRemoteData())
             }
         } else {
-            Logger.info(TAG, "Launcher is running the latest version: $currentVersionCode")
+            Logger.info(
+                TAG,
+                "Launcher is running the latest version: $currentVersion (remote: ${release.tagName})"
+            )
             onIsLatest()
         }
     }
@@ -230,7 +259,7 @@ class LauncherUpgradeViewModel: ViewModel() {
 fun LauncherUpgradeOperation(
     operation: LauncherUpgradeOperation,
     onChanged: (LauncherUpgradeOperation) -> Unit,
-    onIgnoredClick: (code: Int) -> Unit,
+    onIgnoredClick: (code: Int, tag: String) -> Unit,
     onLinkClick: (String) -> Unit
 ) {
     when (operation) {
@@ -245,7 +274,7 @@ fun LauncherUpgradeOperation(
                     onChanged(LauncherUpgradeOperation.SelectApk(operation.data))
                 },
                 onIgnored = {
-                    onIgnoredClick(operation.data.code)
+                    onIgnoredClick(operation.data.code, operation.data.version)
                 },
                 onLinkClick = onLinkClick,
                 onCloudDriveClick = { cloudDrive ->

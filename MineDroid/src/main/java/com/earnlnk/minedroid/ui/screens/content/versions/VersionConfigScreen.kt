@@ -316,6 +316,7 @@ private fun VersionConfigs(
             summary = stringResource(R.string.renderer_config_sfpew_relaxed_context_desc)
         )
 
+        val hasVulkanSupport = checkVulkanSupport(LocalContext.current.packageManager)
         val preferSystemDriver = when (stateful.zinkPreferSystemDriver) {
             SettingState.FOLLOW_GLOBAL -> RendererSettings.zinkPreferSystemDriver.state
             SettingState.ENABLE -> true
@@ -325,7 +326,7 @@ private fun VersionConfigs(
             modifier = Modifier.fillMaxWidth(),
             position = CardPosition.Middle,
             currentValue = stateful.zinkPreferSystemDriver,
-            enabled = checkVulkanSupport(LocalContext.current.packageManager),
+            enabled = hasVulkanSupport,
             onValueChange = { stateful.zinkPreferSystemDriver = it },
             title = stringResource(R.string.settings_renderer_vulkan_driver_system_title),
             summary = stringResource(R.string.settings_renderer_vulkan_driver_system_summary)
@@ -339,7 +340,7 @@ private fun VersionConfigs(
             items = driversIdList,
             currentId = stateful.driver,
             defaultId = "",
-            enabled = !preferSystemDriver,
+            enabled = !hasVulkanSupport || !preferSystemDriver,
             title = stringResource(R.string.versions_config_vulkan_driver),
             getItemText = { it.title },
             getItemId = { it.id },

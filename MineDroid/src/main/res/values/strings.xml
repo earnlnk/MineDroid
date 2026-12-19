@@ -1810,7 +1810,7 @@
     <!-- Settings item title in the Renderer tab to choose the global renderer -->
     <string name="settings_renderer_global_renderer_title">Global Renderer</string>
     <!-- Summary of the global renderer item in the Renderer settings tab -->
-    <string name="settings_renderer_global_renderer_summary">The global default renderer uses a dynamic library translation layer to ensure the game runs smoothly on mobile devices</string>
+    <string name="settings_renderer_global_renderer_summary">Chooses how Minecraft draws graphics on your phone. Keep the default if unsure. If you see a black screen, missing textures, or crashes, switch to GL4ES or another compatible renderer.</string>
     <!-- Settings item title in the Renderer tab to choose the Vulkan driver plugin -->
     <string name="settings_renderer_global_vulkan_driver_title">Vulkan Driver</string>
     <!-- Title of the renderer configuration dialog in the Renderer settings tab; also its opening icon label -->
@@ -1904,7 +1904,7 @@
     <!-- Title of the switch that enables SFPEW for renderer plugins -->
     <string name="settings_renderer_sfpew_plugin_layer_title">SFPEW Compatibility Layer (Renderer Plugins)</string>
     <!-- Summary of the renderer plugin SFPEW compatibility layer switch -->
-    <string name="settings_renderer_sfpew_plugin_layer_summary">Adds SimpleFPEWrapper to renderer plugins without fixed-function pipeline support for legacy OpenGL 1.x/2.1 rendering</string>
+    <string name="settings_renderer_sfpew_plugin_layer_summary">Helps older Minecraft versions (OpenGL 1.x/2.1) render correctly when using renderer plugins. Keep ON unless you see visual glitches.</string>
     <!-- Label shown when a built-in renderer supports all Minecraft versions -->
     <!-- Title of the relaxed context switch in SFPEW compatibility layer settings -->
     <string name="renderer_config_sfpew_relaxed_context_title">Relaxed Context</string>
@@ -1939,7 +1939,7 @@
     <!-- Switch title in the Renderer tab and in-game menu to request the highest display refresh rate -->
     <string name="settings_renderer_max_refresh_rate_title">Request Max Refresh Rate</string>
     <!-- Summary of the request max refresh rate switch in the Renderer settings tab -->
-    <string name="settings_renderer_max_refresh_rate_summary">Request the display to switch to the highest refresh rate supported at the current resolution, lifting the frame rate cap on some devices</string>
+    <string name="settings_renderer_max_refresh_rate_summary">Asks your screen to run at its highest refresh rate (e.g. 90 Hz or 120 Hz) for smoother motion. Turn OFF to save battery.</string>
     <!-- Switch title in the Renderer settings tab to log converted shader code to a file -->
     <string name="settings_renderer_shader_dump_title">Shader Logging</string>
     <!-- Summary of the shader logging switch in the Renderer settings tab -->
@@ -1947,7 +1947,7 @@
     <!-- Switch title in the Renderer settings tab to use the system Vulkan driver instead of Turnip -->
     <string name="settings_renderer_vulkan_driver_system_title">Use System Vulkan Driver</string>
     <!-- Summary of the system Vulkan driver switch in the Renderer settings tab -->
-    <string name="settings_renderer_vulkan_driver_system_summary">When enabled, the launcher will force the use of the system\'s built-in Vulkan driver (for Adreno GPUs) instead of the default Turnip driver. This setting only affects the Zink backend and related mods that use Vulkan rendering</string>
+    <string name="settings_renderer_vulkan_driver_system_summary">Uses your phone\'s built-in Vulkan driver instead of the bundled Turnip driver. Turn this ON if Vulkan/Zink games crash or fail to start on your GPU. Only affects Zink and Vulkan-based mods.</string>
     <!-- Warning dialog shown when enabling the system Vulkan driver on a device with an Adreno GPU -->
     <string name="settings_renderer_zink_driver_adreno">The launcher detected your device has an Adreno GPU. Enabling this option may cause the Zink renderer to malfunction. Are you sure you want to enable it?</string>
     <!-- Switch title in the Renderer settings tab for vertical sync with the Zink renderer -->
@@ -1977,7 +1977,7 @@
     <!-- Slider title in the Game tab and version settings for the memory given to the game -->
     <string name="settings_game_java_memory_title">Memory Allocation</string>
     <!-- Summary of the memory allocation slider in the Game settings tab -->
-    <string name="settings_game_java_memory_summary">Adjust Minecraft\'s memory usage</string>
+    <string name="settings_game_java_memory_summary">How much RAM Minecraft can use. Use 1–2 GB for vanilla, or 3–4 GB for modpacks. Never allocate more than about half of your phone\'s total RAM or the game may crash.</string>
     <!-- Preview under the memory allocation slider; %1$d is used memory, %2$d is total memory, in MB -->
     <string name="settings_game_java_memory_used_text">Used: %1$dMB / %2$dMB</string>
     <!-- Preview under the memory allocation slider; %d is the memory allocated to the game in MB -->
@@ -2037,15 +2037,15 @@
     <!-- Slider title in the Controls tab and in-game menu for the virtual mouse movement speed -->
     <string name="settings_control_mouse_sensitivity_title">Virtual Mouse Sensitivity</string>
     <!-- Summary of the virtual mouse sensitivity slider in the Controls settings tab -->
-    <string name="settings_control_mouse_sensitivity_summary">Adjust the movement speed of the virtual mouse in normal mode</string>
+    <string name="settings_control_mouse_sensitivity_summary">How fast the virtual mouse pointer moves in menus and inventory. Lower it for more precision.</string>
     <!-- Slider title in the Controls tab and in-game menu for mouse sensitivity while captured in game -->
     <string name="settings_control_mouse_capture_sensitivity_title">Captured Mouse Movement Sensitivity</string>
     <!-- Summary of the captured mouse sensitivity slider in the Controls settings tab -->
-    <string name="settings_control_mouse_capture_sensitivity_summary">Adjust the sensitivity of mouse movement when captured, such as sensitivity for moving the game view</string>
+    <string name="settings_control_mouse_capture_sensitivity_summary">How fast the camera turns when you look around with a captured mouse or touchpad. Lower it if turning feels too twitchy; raise it if turning feels slow.</string>
     <!-- Settings item title in the Controls tab and in-game menu for the virtual mouse control mode -->
     <string name="settings_control_mouse_control_mode_title">Mouse Control Mode</string>
     <!-- Summary of the mouse control mode item in the Controls settings tab -->
-    <string name="settings_control_mouse_control_mode_summary">Choose the virtual mouse control method: swipe the screen to move the cursor, or tap the screen to specify the cursor position</string>
+    <string name="settings_control_mouse_control_mode_summary">Choose how to move the virtual mouse: swipe anywhere like a laptop touchpad, or tap directly where you want the cursor to go.</string>
     <!-- Option of the mouse control mode setting, moving the cursor by swiping on the screen -->
     <string name="settings_control_mouse_control_mode_slide">Swipe Control</string>
     <!-- Option of the mouse control mode setting, tapping the screen to place the cursor -->
@@ -2053,7 +2053,7 @@
     <!-- Settings item title in the Controls tab and in-game menu to block accidental virtual mouse touches -->
     <string name="settings_control_mouse_block_touch_title">Block Virtual Mouse Touch Input</string>
     <!-- Summary of the block virtual mouse touch item in the Controls settings tab -->
-    <string name="settings_control_mouse_block_touch_summary">Choose whether to block virtual mouse touches on half of the screen to prevent accidental input</string>
+    <string name="settings_control_mouse_block_touch_summary">Ignores virtual mouse touches on the left or right half of the screen so you do not accidentally move the cursor while using buttons or the joystick.</string>
     <!-- Option of the block touch setting, blocking touches on the left half of the screen -->
     <string name="settings_control_mouse_block_touch_left">Block Left Half</string>
     <!-- Option of the block touch setting, blocking touches on the right half of the screen -->
@@ -2127,7 +2127,7 @@
     <!-- Tooltip shown next to the gyroscope switch when the device has no gyroscope -->
     <string name="settings_control_gyroscope_unsupported">Device gyroscope unavailable</string>
     <!-- Description of the gyroscope control switch in Control settings -->
-    <string name="settings_control_gyroscope_summary">Control the camera by rotating the device during gameplay</string>
+    <string name="settings_control_gyroscope_summary">Aim and look around by tilting your phone. Turn ON if you want motion aiming; turn OFF if the camera drifts while holding your device.</string>
     <!-- Title of the gyroscope sensitivity slider in Control settings; also in the in-game menu -->
     <string name="settings_control_gyroscope_sensitivity_title">Gyroscope Sensitivity</string>
     <!-- Title of the gyroscope sampling rate slider in Control settings; also in the in-game menu -->
@@ -2153,17 +2153,17 @@
     <!-- Title of the gamepad control master switch in Gamepad settings; also in the in-game menu -->
     <string name="settings_gamepad_title">Gamepad Control</string>
     <!-- Description of the gamepad control master switch in Gamepad settings -->
-    <string name="settings_gamepad_summary">Enable or disable gamepad control. If another device is mistakenly recognized as a gamepad, please turn off this option.</string>
+    <string name="settings_gamepad_summary">Enables physical controller support. Turn OFF if a keyboard, headset, or other Bluetooth accessory is mistakenly detected as a gamepad.</string>
     <!-- Title of the gamepad input mode setting in Gamepad settings; also the title of the mode choice dialog -->
     <string name="settings_gamepad_input_mode_title">Gamepad Input Mode</string>
     <!-- Mapped mode option of the gamepad input mode picker; also an option in the gamepad mode dialog -->
     <string name="settings_gamepad_input_mode_mapped">Mapped (Virtual Keys)</string>
     <!-- Description of the Mapped gamepad input mode option -->
-    <string name="settings_gamepad_input_mode_mapped_summary">Gamepad buttons and joysticks act as virtual keyboard and mouse</string>
+    <string name="settings_gamepad_input_mode_mapped_summary">Turns your controller buttons and sticks into virtual keyboard and mouse input. Best choice for standard Minecraft without controller mods.</string>
     <!-- SDL Direct mode option of the gamepad input mode picker; also an option in the gamepad mode dialog -->
     <string name="settings_gamepad_input_mode_sdl">SDL Direct</string>
     <!-- Description of the SDL Direct gamepad input mode option -->
-    <string name="settings_gamepad_input_mode_sdl_summary">Raw gamepad input is delivered to the game via the SDL/GLFW gamepad API; button remapping is bypassed</string>
+    <string name="settings_gamepad_input_mode_sdl_summary">Sends raw controller input directly to the game (SDL/GLFW). Turn ON only when using controller mods like Controlify; button remapping is skipped.</string>
     <!-- Explanation shown in the dialog that asks for a gamepad input mode when gamepad input is detected -->
     <string name="gamepad_mode_prompt_description">Gamepad input detected. The launcher supports two gamepad input modes; please choose the one you want to use.</string>
     <!-- Hint at the bottom of the gamepad input mode dialog, telling where to change the mode later -->
@@ -2171,7 +2171,7 @@
     <!-- Title of the gamepad deadzone slider in Gamepad settings; also in the in-game menu -->
     <string name="settings_gamepad_deadzone_title">Gamepad Deadzone Scaling</string>
     <!-- Description of the gamepad deadzone setting in Gamepad settings -->
-    <string name="settings_gamepad_deadzone_summary">Set the ratio of the joystick\'s non-responsive center area</string>
+    <string name="settings_gamepad_deadzone_summary">Ignores tiny accidental stick movements near the center. Raise this slightly if your character or camera moves on its own (stick drift).</string>
     <!-- Title of the joystick operation mode picker in Gamepad settings -->
     <string name="settings_gamepad_joystick_mode_title">Joystick Operation Mode</string>
     <!-- Description of the joystick operation mode setting -->
@@ -2187,11 +2187,11 @@
     <!-- Title of the joystick cursor sensitivity slider in Gamepad settings; also in the in-game menu -->
     <string name="settings_gamepad_cursor_sensitivity_title">Joystick Cursor Sensitivity</string>
     <!-- Description of the joystick cursor sensitivity setting -->
-    <string name="settings_gamepad_cursor_sensitivity_summary">Adjust the joystick\'s virtual mouse movement speed</string>
+    <string name="settings_gamepad_cursor_sensitivity_summary">How fast the controller stick moves the cursor in menus and inventory.</string>
     <!-- Title of the joystick camera sensitivity slider in Gamepad settings; also in the in-game menu -->
     <string name="settings_gamepad_camera_sensitivity_title">Joystick Camera Sensitivity</string>
     <!-- Description of the joystick camera sensitivity setting -->
-    <string name="settings_gamepad_camera_sensitivity_summary">Adjust the joystick\'s camera control sensitivity</string>
+    <string name="settings_gamepad_camera_sensitivity_summary">How fast the camera turns when using the controller stick. Lower if looking around feels too fast.</string>
     <!-- Prefix label on a gamepad button mapping entry, followed by the bound key names -->
     <string name="settings_gamepad_mapping_bound">Bound:</string>
     <!-- Label on a gamepad button mapping entry when no keys are bound yet -->

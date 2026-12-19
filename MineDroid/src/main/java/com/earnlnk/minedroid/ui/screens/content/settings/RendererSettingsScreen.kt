@@ -30,15 +30,19 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +53,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.earnlnk.minedroid.R
 import com.earnlnk.minedroid.game.plugin.Plugin
+import com.earnlnk.minedroid.game.plugin.PluginAutoInstaller
+import com.earnlnk.minedroid.game.plugin.PluginLoader
 import com.earnlnk.minedroid.game.plugin.driver.Driver
 import com.earnlnk.minedroid.game.plugin.driver.DriverPluginManager
 import com.earnlnk.minedroid.game.renderer.ConfigurableRenderer
@@ -87,6 +93,7 @@ import com.earnlnk.minedroid.utils.ensureCustomResolutionInitialized
 import com.earnlnk.minedroid.utils.getRealScreenSize
 import com.earnlnk.minedroid.utils.isAdrenoGPU
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.earnlnk.minedroid.viewmodel.EventViewModel
 import com.earnlnk.minedroid.viewmodel.sendDLPlugin
@@ -109,16 +116,112 @@ fun RendererSettingsScreen(
                 .padding(all = 12.dp),
             isVisible = isVisible
         ) {
+            var pluginRefreshTick by remember { mutableIntStateOf(0) }
+
+            AnimatedItem { ctx ->
+                val context = LocalContext.current
+                val scope = rememberCoroutineScope()
+                var isDownloadingModules by remember { mutableStateOf(false) }
+                var moduleStatusText by remember { mutableStateOf<String?>(null) }
+
+                SettingsCardColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .animated(ctx)
+                ) {
+                    SettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Single
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(all = 16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = "Not sure what to pick? Use NG-GL4ES for most phones (works everywhere), MobileGlues/ANGLE for newer MC 1.17+ shaders, or Kopper Zink/Turnip for Snapdragon Adreno.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Button(
+                                    enabled = !isDownloadingModules,
+                                    onClick = {
+                                        isDownloadingModules = true
+                                        moduleStatusText = "Preparing plugin downloads..."
+                                        scope.launch {
+                                            try {
+                                                PluginAutoInstaller.downloadRecommendedModules(
+                                                    context = context,
+                                                    onProgress = { status -> moduleStatusText = status }
+                                                )
+                                            } finally {
+                                                isDownloadingModules = false
+                                            }
+                                        }
+                                    }
+                                ) {
+                                    Text(
+                                        text = if (isDownloadingModules) {
+                                            "Downloading Modules..."
+                                        } else {
+                                            "Download All Vulkan & Renderer Modules"
+                                        }
+                                    )
+                                }
+                                OutlinedButton(
+                                    onClick = {
+                                        scope.launch {
+                                            moduleStatusText = "Refreshing plugins..."
+                                            withContext(Dispatchers.IO) {
+                                                Renderers.init(true)
+                                                PluginLoader.loadAllPlugins(context, true)
+                                                if (Renderers.getRenderers().isNotEmpty()) {
+                                                    Renderers.setCurrentRenderer(
+                                                        RendererSettings.renderer.getValue()
+                                                    )
+                                                }
+                                            }
+                                            pluginRefreshTick++
+                                            moduleStatusText =
+                                                "Plugins refreshed (${Renderers.getRenderers().size} renderers, ${DriverPluginManager.getDriverList().size} drivers)."
+                                        }
+                                    }
+                                ) {
+                                    Text(text = "Refresh Plugins")
+                                }
+                            }
+                            moduleStatusText?.let { status ->
+                                Text(
+                                    text = status,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
             AnimatedItem { ctx ->
                 SettingsCardColumn(
                     modifier = Modifier
                         .fillMaxWidth()
                         .animated(ctx)
                 ) {
+                    val availableRenderers = remember(pluginRefreshTick) {
+                        Renderers.getRenderers().toList()
+                    }
                     val currentRendererId = RendererSettings.renderer.state
-                    val currentRenderer = remember(currentRendererId) {
-                        Renderers.getRenderers()
-                            .find { it.getUniqueIdentifier() == currentRendererId }
+                    val currentRenderer = remember(currentRendererId, availableRenderers) {
+                        availableRenderers.firstOrNull {
+                            it.getUniqueIdentifier() == currentRendererId
+                        } ?: availableRenderers.firstOrNull()
                     }
                     val configurableRenderer = remember(currentRenderer) {
                         (currentRenderer as? ConfigurableRenderer)
@@ -129,10 +232,11 @@ fun RendererSettingsScreen(
                     val configRevision = RendererConfigChanges.revision
                     val loadedRenderers by produceState(
                         initialValue = emptyMap(),
-                        key1 = configRevision
+                        key1 = configRevision,
+                        key2 = pluginRefreshTick
                     ) {
                         value = withContext(Dispatchers.IO) {
-                            Renderers.getRenderers().associateBy({ it.getUniqueIdentifier() }) { renderer ->
+                            availableRenderers.associateBy({ it.getUniqueIdentifier() }) { renderer ->
                                 loadRenderer(renderer, version = null)
                             }
                         }
@@ -142,7 +246,7 @@ fun RendererSettingsScreen(
                         modifier = Modifier.fillMaxWidth(),
                         position = CardPosition.Top,
                         unit = RendererSettings.renderer,
-                        items = Renderers.getRenderers(),
+                        items = availableRenderers,
                         title = stringResource(R.string.settings_renderer_global_renderer_title),
                         summary = stringResource(R.string.settings_renderer_global_renderer_summary),
                         getItemText = { it.getRendererName() },
@@ -244,12 +348,23 @@ fun RendererSettingsScreen(
                         }
                     }
 
+                    val availableDrivers = remember(pluginRefreshTick) {
+                        DriverPluginManager.getDriverList().toList()
+                    }
+                    val vulkanDriverEnabled = !hasVulkanSupport || !RendererSettings.zinkPreferSystemDriver.state
                     ListSettingsCard(
                         modifier = Modifier.fillMaxWidth(),
                         position = CardPosition.Middle,
                         unit = RendererSettings.vulkanDriver,
-                        items = DriverPluginManager.getDriverList(),
+                        items = availableDrivers,
                         title = stringResource(R.string.settings_renderer_global_vulkan_driver_title),
+                        summary = if (!hasVulkanSupport) {
+                            "System Vulkan is not reported on this device. Install a Turnip/Vulkan driver plugin or use NG-GL4ES."
+                        } else if (RendererSettings.zinkPreferSystemDriver.state) {
+                            "Using the system Vulkan driver (disable \"Use System Vulkan Driver\" above to pick a plugin)."
+                        } else {
+                            null
+                        },
                         getItemText = { it.name },
                         getItemId = { it.id },
                         getItemSummary = {
@@ -275,7 +390,7 @@ fun RendererSettingsScreen(
                                 )
                             }
                         },
-                        enabled = !hasVulkanSupport || !RendererSettings.zinkPreferSystemDriver.state
+                        enabled = vulkanDriverEnabled
                     )
 
                     ListSettingsCard(

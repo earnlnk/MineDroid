@@ -30,23 +30,36 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import com.earnlnk.minedroid.R
+import com.earnlnk.minedroid.game.plugin.PluginAutoInstaller
+import com.earnlnk.minedroid.game.renderer.Renderers
+import com.earnlnk.minedroid.game.renderer.renderers.NGGL4ESRenderer
+import com.earnlnk.minedroid.setting.RendererSettings
+import kotlinx.coroutines.launch
 import com.earnlnk.minedroid.ui.components.AppDialog
 import com.earnlnk.minedroid.ui.components.SimpleAlertDialog
 import com.earnlnk.minedroid.ui.components.fadeEdge
@@ -81,6 +94,17 @@ fun VulkanChecker(
             )
         }
         is VCOperation.Result -> {
+            val context = LocalContext.current
+            val scope = rememberCoroutineScope()
+            var isDownloadingModules by remember { mutableStateOf(false) }
+            var recoveryStatus by remember { mutableStateOf<String?>(null) }
+
+            val data = operation.data
+            val hasMissingItems = data == null ||
+                data.profileSupport().any { !it.supported } ||
+                VulkanRequirements.EXTENSIONS.any { !data.supports(it) } ||
+                VulkanRequirements.FEATURES.any { !data.supports(it) }
+
             AppDialog(
                 onDismissRequest = {},
                 properties = DialogProperties(
@@ -127,9 +151,12 @@ fun VulkanChecker(
                                 CompositionLocalProvider(
                                     LocalTextStyle provides MaterialTheme.typography.labelMedium
                                 ) {
-                                    val data = operation.data
                                     if (data == null) {
                                         Text(text = stringResource(R.string.game_vulkan_check_failed))
+                                        Text(
+                                            text = "Your GPU driver did not expose a working Vulkan stack. You can download Turnip/Vulkan driver modules below, or switch to Safe OpenGL (NG-GL4ES) which works on almost all phones.",
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
                                     } else {
                                         val profiles = data.profileSupport()
 
@@ -143,6 +170,13 @@ fun VulkanChecker(
                                                 stringResource(R.string.game_vulkan_check_partial)
                                         }
                                         Text(text = summary)
+
+                                        if (hasMissingItems) {
+                                            Text(
+                                                text = "Some Vulkan extensions or features are missing on the current driver. You can install Turnip/Vulkan modules for better compatibility, or switch to Safe OpenGL (NG-GL4ES).",
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
 
                                         //仅在部分版本区间受支持时，展示各版本区间的支持情况
                                         if (profiles.distinctBy { it.supported }.size > 1) {
@@ -206,6 +240,60 @@ fun VulkanChecker(
                                                 )
                                             }
                                         }
+                                    }
+                                }
+                            }
+
+                            if (hasMissingItems) {
+                                recoveryStatus?.let { status ->
+                                    Text(
+                                        text = status,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                                FlowRow(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Button(
+                                        modifier = Modifier.focusProperties { canFocus = false },
+                                        enabled = !isDownloadingModules,
+                                        onClick = {
+                                            isDownloadingModules = true
+                                            recoveryStatus = "Downloading Vulkan modules..."
+                                            scope.launch {
+                                                try {
+                                                    PluginAutoInstaller.downloadRecommendedModules(
+                                                        context = context,
+                                                        onProgress = { status -> recoveryStatus = status }
+                                                    )
+                                                } finally {
+                                                    isDownloadingModules = false
+                                                }
+                                            }
+                                        }
+                                    ) {
+                                        Text(
+                                            text = if (isDownloadingModules) {
+                                                "Downloading..."
+                                            } else {
+                                                "Download Vulkan Modules"
+                                            }
+                                        )
+                                    }
+                                    OutlinedButton(
+                                        modifier = Modifier.focusProperties { canFocus = false },
+                                        onClick = {
+                                            val nggl4esId = NGGL4ESRenderer.getUniqueIdentifier()
+                                            RendererSettings.renderer.save(nggl4esId)
+                                            Renderers.init()
+                                            Renderers.setCurrentRenderer(nggl4esId)
+                                            recoveryStatus = "Switched global renderer to Safe OpenGL (NG-GL4ES)."
+                                        }
+                                    ) {
+                                        Text("Switch to Safe OpenGL (NG-GL4ES)")
                                     }
                                 }
                             }

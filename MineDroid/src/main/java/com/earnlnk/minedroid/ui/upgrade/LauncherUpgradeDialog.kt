@@ -55,6 +55,7 @@ import com.earnlnk.minedroid.ui.theme.onCardColor
 import com.earnlnk.minedroid.upgrade.RemoteData
 import com.earnlnk.minedroid.upgrade.findCurrentBody
 import com.earnlnk.minedroid.upgrade.getCurrentCouldDrive
+import com.earnlnk.minedroid.utils.device.Architecture
 import com.earnlnk.minedroid.utils.formatDate
 import java.util.Locale
 
@@ -72,6 +73,18 @@ fun UpgradeDialog(
     }
     val cloudDrive = remember(data) {
         data.getCurrentCouldDrive(Locale.getDefault())
+    }
+    val recommendedFile = remember(data) {
+        val currentArch = when (Architecture.getDeviceArchitecture()) {
+            Architecture.ARCH_ARM -> RemoteData.RemoteFile.Arch.ARM
+            Architecture.ARCH_ARM64 -> RemoteData.RemoteFile.Arch.ARM64
+            Architecture.ARCH_X86 -> RemoteData.RemoteFile.Arch.X86
+            Architecture.ARCH_X86_64 -> RemoteData.RemoteFile.Arch.X86_64
+            else -> RemoteData.RemoteFile.Arch.ALL
+        }
+        data.files.firstOrNull { it.arch == currentArch }
+            ?: data.files.firstOrNull { it.arch == RemoteData.RemoteFile.Arch.ALL }
+            ?: data.files.firstOrNull()
     }
 
     AppDialog(
@@ -179,10 +192,26 @@ fun UpgradeDialog(
                             Text(text = stringResource(R.string.generic_ignore))
                         }
 
+                        if (data.files.size > 1) {
+                            FilledTonalButton(
+                                onClick = onFilesClick
+                            ) {
+                                Text(text = stringResource(R.string.upgrade_more))
+                            }
+                        }
+
                         Button(
-                            onClick = onFilesClick
+                            onClick = {
+                                val target = recommendedFile
+                                if (target != null) {
+                                    onLinkClick(target.uri)
+                                    onDismissRequest()
+                                } else {
+                                    onFilesClick()
+                                }
+                            }
                         ) {
-                            Text(text = stringResource(R.string.upgrade_more))
+                            Text(text = stringResource(R.string.generic_download))
                         }
                     }
                 }

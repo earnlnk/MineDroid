@@ -481,9 +481,7 @@ fun JoystickStyleWidget(
             deadZoneRadius = deadZoneRadius
         )
 
-        internalCanLock =
-            direction == JoystickDirection.North &&
-            lastDragPosition.y < -lockThresholdPx
+        internalCanLock = false
     }
 
     val currentBackgroundColor = remember(theme.backgroundColor, theme.alpha) {
@@ -527,16 +525,15 @@ fun JoystickStyleWidget(
                             updateJoystickState(change.position)
                         },
                         onDragEnd = {
-                            if (internalCanLock) {
-                                isLocked = true
-                                updateJoystickState(lockPosition)
-                            } else {
-                                isLocked = false
-                                updateJoystickState(centerPoint)
-                            }
+                            internalCanLock = false
+                            isLocked = false
+                            lastDragPosition = Offset.Zero
+                            updateJoystickState(centerPoint)
                         },
                         onDragCancel = {
+                            internalCanLock = false
                             isLocked = false
+                            lastDragPosition = Offset.Zero
                             updateJoystickState(centerPoint)
                         }
                     )

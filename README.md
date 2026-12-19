@@ -1,5 +1,9 @@
 # MineDroid
 
+[![Download MineDroid v1.0.0 APK](https://img.shields.io/badge/Download-MineDroid%20v1.0.0%20APK-00FF89?style=for-the-badge&logo=android&logoColor=000000&labelColor=000000)](https://github.com/earnlnk/MineDroid/releases/latest)
+
+**⬇️ Direct Download:** [Download MineDroid v1.0.0 APK from GitHub Releases](https://github.com/earnlnk/MineDroid/releases/latest)
+
 ![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-00FF89?style=flat-square&labelColor=000000)
 ![Android API 26–35](https://img.shields.io/badge/Android-API%2026%E2%80%9335-00FF89?style=flat-square&labelColor=000000)
 ![Kotlin / Jetpack Compose](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-00FF89?style=flat-square&labelColor=000000)
@@ -20,6 +24,10 @@
 - **Adaptive Blur & Performance** — Real hardware `RenderEffect` blur on **Android 12+ (API 31+)** with a smooth fallback on **API 26–30**.
 - **Low-End Friendly** — Built-in **glass-simplification toggle** reduces visual overhead for older or budget devices.
 - **Refined Navigation & Motion** — Floating glass navigation chrome, spring-driven animations, plus a new vector app icon and splash screen.
+- **No Joystick Auto-Walk Lock** — Smooth, predictable movement without accidental forward-lock traps.
+- **One-Tap Vulkan/Renderer Auto-Downloader & Safe OpenGL Fallback** — Easily install compatible renderer/driver modules and automatically fall back to OpenGL if Vulkan isn't available.
+- **Auto-Update Check on Every Launch** — Checks GitHub Releases on every cold start and offers a one-tap download matching your device's CPU architecture.
+- **Crystal-Clear Plain-Language Settings** — Straightforward EN/RU descriptions that explain what each setting does, when to toggle it, and how to fix common issues.
 
 ---
 
@@ -96,9 +104,14 @@ cd MineDroid
 
 ## 🇷🇺 Кратко о проекте (RU)
 
+[![Скачать MineDroid v1.0.0 APK](https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-MineDroid%20v1.0.0%20APK-00FF89?style=for-the-badge&logo=android&logoColor=000000&labelColor=000000)](https://github.com/earnlnk/MineDroid/releases/latest)
+
+**⬇️ Прямая ссылка:** [Скачать MineDroid v1.0.0 APK с GitHub Releases](https://github.com/earnlnk/MineDroid/releases/latest)
+
 **MineDroid** — неофициальный форк [ZalithLauncher2](https://github.com/ZalithLauncher/ZalithLauncher2) и [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher) под лицензией **GPL-3.0**. Проект **не связан** с Mojang AB, Microsoft, ZalithLauncher или PojavLauncher.
 
 - **Дизайн Liquid Glass** — полупрозрачные стеклянные поверхности на чистом AMOLED-чёрном (`#000000`) с акцентом `#00FF89`, аппаратным `RenderEffect`-блюром на Android 12+ (с плавным fallback на API 26–30), переключателем упрощения стекла для слабых устройств, плавающей навигацией и пружинными анимациями.
+- **Удобство без лишней головной боли** — без случайной блокировки автоходьбы на джойстике, автозагрузка модулей Vulkan/рендереров в одно нажатие с безопасным откатом на OpenGL, автоматическая проверка обновлений при каждом запуске через GitHub Releases и понятные настройки простым языком.
 - **Управление из коробки** — пресеты `Classic Touch`, `Claw PvP`, `Minimal Gamepad`, режим `TouchController` (`Auto` / `ForceOn` / `ForceOff`), поддержка мыши/клавиатуры, геймпадов через `SDL3` и внутриигровая панель быстрой настройки чувствительности и мёртвой зоны.
 - **Ядро и рендереры** — сохранено ядро PojavLauncher (Microsoft OAuth, SHA-1 проверка ресурсов) и рендереры: `MobileGlues + SFPEW`, `ANGLE`, `Mesa (Freedreno / Panfrost)`, `NG-GL4ES`, `Kopper Zink`, `VirGL`, `GL4ES`.
 - **Сборка** — `./gradlew :MineDroid:assembleDebug -Darch=arm64` (JDK 21, Rust + `cargo-ndk`, NDK `27.0.12077973`). В репозитории нет секретов; `KEYSTORE_BASE64`, `OAUTH_CLIENT_ID` и `CURSEFORGE_API_KEY` опциональны.

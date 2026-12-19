@@ -93,7 +93,7 @@ data class JoystickData(
     @SerialName("lockThreshold")
     val lockThreshold: Float = 0.3f,
     @SerialName("canLock")
-    val canLock: Boolean = true,
+    val canLock: Boolean = false,
     @SerialName("triggerMode")
     val triggerMode: JoystickTriggerMode = JoystickTriggerMode.DRAG,
     @SerialName("directionEvents")

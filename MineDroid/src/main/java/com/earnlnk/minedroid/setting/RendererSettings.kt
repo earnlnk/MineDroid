@@ -18,6 +18,7 @@
 
 package com.earnlnk.minedroid.setting
 
+import com.earnlnk.minedroid.game.renderer.renderers.NGGL4ESRenderer
 import com.earnlnk.minedroid.game.version.installed.GraphicsApi
 import com.earnlnk.minedroid.setting.enums.ResolutionRule
 
@@ -25,7 +26,7 @@ object RendererSettings : SettingsRegistry() {
     /**
      * 全局渲染器
      */
-    val renderer = stringSetting("renderer", "")
+    val renderer = stringSetting("renderer", NGGL4ESRenderer.getUniqueIdentifier())
 
     /**
      * 为渲染器插件叠加 SFPEW 兼容层

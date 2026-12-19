@@ -41,4 +41,18 @@ object UpgradePrefs {
             if (value == null) mmkv.remove("lastIgnoredVersion")
             else mmkv.putInt("lastIgnoredVersion", value).apply()
         }
+
+    /**
+     * Exact GitHub release tag ignored by the user (e.g. "v1.0.1").
+     */
+    var lastIgnoredReleaseTag: String?
+        get() = if (mmkv.containsKey("lastIgnoredReleaseTag")) {
+            mmkv.getString("lastIgnoredReleaseTag", null)
+        } else {
+            null
+        }
+        set(value) {
+            if (value == null) mmkv.remove("lastIgnoredReleaseTag")
+            else mmkv.putString("lastIgnoredReleaseTag", value).apply()
+        }
 }

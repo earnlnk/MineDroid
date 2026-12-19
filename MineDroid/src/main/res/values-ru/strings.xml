@@ -346,7 +346,7 @@
     <string name="settings_tab_control_manage">Раскладки</string>
     <string name="settings_tab_info_about">О проекте</string>
     <string name="settings_renderer_global_renderer_title">Визуализатор</string>
-    <string name="settings_renderer_global_renderer_summary">Визуализатор по умолчанию использует динамический слой трансляции библиотек для обеспечения плавной работы игры на мобильных устройствах</string>
+    <string name="settings_renderer_global_renderer_summary">Определяет, как Minecraft рисует графику на телефоне. Если не уверены — оставьте значение по умолчанию. При чёрном экране, багах текстур или вылетах попробуйте GL4ES или другой совместимый рендерер.</string>
     <string name="settings_renderer_global_vulkan_driver_title">Драйвер Vulkan</string>
     <string name="settings_renderer_from_plugins">Из плагина %s</string>
     <string name="settings_renderer_resolution_scale_title">Разрешение экрана</string>
@@ -364,7 +364,7 @@
     <string name="settings_renderer_shader_dump_title">Логирование шейдеров</string>
     <string name="settings_renderer_shader_dump_summary">Выводить преобразованный код шейдеров во время работы игры в лог-файл для упрощения отладки и анализа рендеринга графики</string>
     <string name="settings_renderer_vulkan_driver_system_title">Использовать системный драйвер Vulkan</string>
-    <string name="settings_renderer_vulkan_driver_system_summary">При включении лаунчер будет использовать встроенный системный драйвер Vulkan (для GPU Adreno) вместо драйвера Turnip по умолчанию. Эта настройка влияет только на бэкенд Zink и связанные моды, использующие рендеринг Vulkan</string>
+    <string name="settings_renderer_vulkan_driver_system_summary">Использует встроенный драйвер Vulkan вашего телефона вместо встроенного Turnip. Включите, если игры на Zink/Vulkan вылетают или не запускаются. Влияет только на Zink и моды с Vulkan.</string>
     <string name="settings_renderer_zink_driver_adreno">Лаунчер обнаружил, что ваше устройство имеет GPU Adreno. Включение этой опции может привести к сбоям в работе визуализатора Zink. Вы уверены, что хотите включить её?</string>
     <string name="settings_renderer_vsync_in_zink_title">Вертикальная синхронизация Zink</string>
     <string name="settings_renderer_vsync_in_zink_summary">Включить вертикальную синхронизацию для визуализатора Zink</string>
@@ -379,7 +379,7 @@
     <string name="settings_game_java_runtime_title">Среда Java</string>
     <string name="settings_game_java_runtime_summary">Указать среду Java по умолчанию для использования</string>
     <string name="settings_game_java_memory_title">Выделение памяти</string>
-    <string name="settings_game_java_memory_summary">Настроить использование памяти Minecraft</string>
+    <string name="settings_game_java_memory_summary">Сколько оперативной памяти выделить Minecraft. Для обычной игры хватит 1–2 ГБ, для сборок с модами — 3–4 ГБ. Не выделяйте больше половины всей ОЗУ телефона, иначе игра может вылететь.</string>
     <string name="settings_game_jvm_args_title">Аргументы JVM</string>
     <string name="settings_game_jvm_args_summary">Дополнительные аргументы JVM, добавляемые при запуске JVM. Изменение этих параметров без должных знаний не рекомендуется, так как это может вызвать сбои</string>
     <string name="settings_game_log_text_size_title">Размер шрифта логов</string>
@@ -392,7 +392,7 @@
     <string name="settings_control_mouse_size_title">Размер курсора виртуальной мыши</string>
     <string name="settings_control_mouse_sensitivity_title">Чувствительность виртуальной мыши</string>
     <string name="settings_control_mouse_control_mode_title">Режим управления</string>
-    <string name="settings_control_mouse_control_mode_summary">Выберите метод управления виртуальной мышью: проведите по экрану для перемещения курсора или коснитесь экрана, чтобы указать позицию курсора</string>
+    <string name="settings_control_mouse_control_mode_summary">Способ управления виртуальной мышью: свайпайте как по тачпаду ноутбука или нажимайте прямо туда, куда нужно поставить курсор.</string>
     <string name="settings_control_mouse_control_mode_slide">Управление смахиванием</string>
     <string name="settings_control_mouse_control_mode_click">Управление касанием</string>
     <string name="settings_control_mouse_pointer_reset_message">Сбросить указатель мыши на значение по умолчанию?</string>
@@ -688,9 +688,9 @@
     <string name="settings_control_physical_key_bind_ime_un_bind">Не забиндена</string>
     <string name="settings_control_mouse_hide_title">Скрыть виртуальный курсор мыши</string>
     <string name="settings_control_mouse_hide_summary">Эта настройка спрячет виртуальный курсор. Но это никак не повлияет на работу настоящей физической мышки или свайпы</string>
-    <string name="settings_control_mouse_sensitivity_summary">Настройте скорость перемещения виртуальной мыши в обычном режиме</string>
+    <string name="settings_control_mouse_sensitivity_summary">Скорость движения виртуального курсора в меню и инвентаре. Уменьшите для более точного прицеливания.</string>
     <string name="settings_control_mouse_capture_sensitivity_title">Чувствительность мыши в режиме захвата</string>
-    <string name="settings_control_mouse_capture_sensitivity_summary">Настройте чувствительность мыши в режиме захвата, например, чувствительность при перемещении камеры.</string>
+    <string name="settings_control_mouse_capture_sensitivity_summary">Скорость поворота камеры при захваченной мыши. Уменьшите, если камера слишком резкая, или увеличьте, если поворачивается медленно.</string>
     <string name="settings_launcher_log_retention_days_title">Срок хранения логов</string>
     <string name="settings_launcher_log_retention_days_summary">Установите, сколько дней следует хранить логи лаунчера. По истечении этого срока логи будут удаляться автоматически.</string>
     <string name="settings_launcher_log_share_title">Поделиться логами лаунчера</string>
@@ -823,7 +823,7 @@
     <string name="about_acknowledgements_bangbang93_text">%s использует зеркало BMCL API</string>
     <string name="settings_control_gyroscope_title">Управление гироскопом</string>
     <string name="settings_control_gyroscope_unsupported">Гироскоп устройства недоступен</string>
-    <string name="settings_control_gyroscope_summary">Управляйте камерой, поворачивая устройство во время игры</string>
+    <string name="settings_control_gyroscope_summary">Позволяет вращать камеру наклонами телефона. Включите для прицеливания движением; выключите, если камера уплывает сама по себе.</string>
     <string name="settings_control_gyroscope_sensitivity_title">Чувствительность гироскопа</string>
     <string name="settings_control_gyroscope_sample_rate_title">Частота считывания гироскопа</string>
     <string name="settings_control_gyroscope_sample_rate_summary">Частота обновления данных гироскопа. Чем она выше, тем точнее управление, но тем быстрее садится заряд батареи</string>
@@ -908,7 +908,7 @@
     <string name="mods_manage_no_loader">Для текущей версии нет мод-лоудера, моды использовать нельзя</string>
     <string name="settings_tab_gamepad">Геймпад</string>
     <string name="settings_gamepad_deadzone_title">Масштабирование мёртвой зоны геймпада</string>
-    <string name="settings_gamepad_deadzone_summary">Настройте размер мёртвой зоны джойстика — области в центре, где движения не регистрируются.</string>
+    <string name="settings_gamepad_deadzone_summary">Игнорирует мелкие случайные сдвиги стика в центре. Немного увеличьте, если персонаж или камера двигаются сами по себе (дрифт стика).</string>
     <string name="settings_gamepad_joystick_mode_title">Режим работы джойстика</string>
     <string name="settings_gamepad_joystick_mode_summary">Настройте действия, выполняемые левым и правым джойстиками в игре</string>
     <string name="settings_gamepad_joystick_mode_left">Для левшей</string>
@@ -916,9 +916,9 @@
     <string name="settings_gamepad_joystick_mode_right">Для правшей</string>
     <string name="settings_gamepad_joystick_mode_right_summary">Правый джойстик управляет движением, левый джойстик управляет камерой</string>
     <string name="settings_gamepad_cursor_sensitivity_title">Чувствительность курсора для джойстика</string>
-    <string name="settings_gamepad_cursor_sensitivity_summary">Настройте скорость перемещения виртуального курсора для джойстика</string>
+    <string name="settings_gamepad_cursor_sensitivity_summary">Скорость движения курсора стиком геймпада в меню и инвентаре.</string>
     <string name="settings_gamepad_camera_sensitivity_title">Чувствительность камеры для джойстика</string>
-    <string name="settings_gamepad_camera_sensitivity_summary">Настройте чувствительность управления камерой для джойстика</string>
+    <string name="settings_gamepad_camera_sensitivity_summary">Скорость поворота камеры стиком геймпада. Уменьшите, если обзор слишком резкий.</string>
     <string name="settings_gamepad_mapping_bound">Назначено:</string>
     <string name="settings_gamepad_mapping_unbound">Клавиши не забиндены</string>
     <string name="settings_gamepad_mapping_in_game">В игре</string>
@@ -957,7 +957,7 @@
     <string name="control_editor_edit_text_italic">Включить курсив</string>
     <string name="control_editor_edit_text_underline">Включить подчёркивание</string>
     <string name="settings_gamepad_title">Управление геймпадом</string>
-    <string name="settings_gamepad_summary">Включите или отключите управление геймпадом. Если стороннее устройство ошибочно распознаётся как геймпад, пожалуйста, отключите эту опцию.</string>
+    <string name="settings_gamepad_summary">Включает поддержку физических геймпадов. Выключите, если клавиатура или другой аксессуар ошибочно определяется как контроллер.</string>
     <string name="generic_tip">Подсказка</string>
     <string name="import_modpack">Импорт сборки</string>
     <string name="import_modpack_tip">Вы можете импортировать файлы сборки. Лаунчер поддерживает следующие форматы:</string>
@@ -1249,4 +1249,21 @@
     <string name="generic_help">Справка</string>
     <string name="duration_format">%s дн. %s ч %s мин</string>
     <string name="error_request_timeout">(%s) Истекло время ожидания запроса сервером</string>
+    <string name="game_vulkan_check_driver">Драйвер: %s</string>
+    <string name="game_vulkan_check_driver_system">Системный драйвер</string>
+    <string name="game_vulkan_check_driver_fallback">%s не активен</string>
+    <string name="settings_renderer_config_reset_message">Сбросить все настройки %s к значениям по умолчанию?</string>
+    <string name="settings_renderer_sfpew_plugin_layer_title">Слой совместимости SFPEW (плагины рендерера)</string>
+    <string name="settings_renderer_sfpew_plugin_layer_summary">Помогает старым версиям Minecraft (OpenGL 1.x/2.1) корректно отображать графику в плагинах рендерера. Держите включённым, если нет графических сбоев.</string>
+    <string name="settings_renderer_max_refresh_rate_title">Максимальная частота обновления экрана</string>
+    <string name="settings_renderer_max_refresh_rate_summary">Запрашивает максимальную частоту экрана (например, 90 или 120 Гц) для более плавной картинки. Выключите, чтобы экономить заряд батареи.</string>
+    <string name="settings_control_mouse_block_touch_left">Блокировать левую половину</string>
+    <string name="settings_control_mouse_block_touch_right">Блокировать правую половину</string>
+    <string name="settings_control_mouse_block_touch_title">Блокировать касания виртуальной мыши</string>
+    <string name="settings_control_mouse_block_touch_summary">Игнорирует касания виртуальной мыши на левой или правой половине экрана, чтобы вы случайно не сдвигали курсор при нажатии кнопок или джойстика.</string>
+    <string name="settings_gamepad_input_mode_title">Режим ввода геймпада</string>
+    <string name="settings_gamepad_input_mode_mapped">Эмуляция (клавиатура и мышь)</string>
+    <string name="settings_gamepad_input_mode_mapped_summary">Кнопки и стики геймпада работают как виртуальная клавиатура и мышь. Лучший вариант для обычного Minecraft без модов на контроллер.</string>
+    <string name="settings_gamepad_input_mode_sdl">Прямой SDL-ввод</string>
+    <string name="settings_gamepad_input_mode_sdl_summary">Передаёт сигналы геймпада напрямую в игру (SDL/GLFW). Включайте только для модов вроде Controlify; переназначение кнопок отключается.</string>
 </resources>

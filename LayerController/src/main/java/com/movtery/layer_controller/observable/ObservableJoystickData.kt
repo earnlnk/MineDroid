@@ -281,18 +281,11 @@ class ObservableJoystickData(data: JoystickData) : ObservableWidget() {
         )
         updateDirection(direction, eventHandler)
 
-        val newCanLockState =
-            canLock &&
-                    direction == JoystickDirection.North &&
-                    lastDragPosition.y < -lockThresholdPx
-
-        if (newCanLockState && !canLockState) {
-            eventHandler.onKeyPressed(lockEvents, true)
-        } else if (!newCanLockState && canLockState) {
+        // Forward-lock / auto-walk is disabled; ensure lock state and events are always released.
+        if (canLockState) {
             eventHandler.onKeyPressed(lockEvents, false)
+            canLockState = false
         }
-
-        canLockState = newCanLockState
     }
 
     /**
@@ -399,28 +392,16 @@ class ObservableJoystickData(data: JoystickData) : ObservableWidget() {
                             val deadZoneRadius = bgRadius * deadZoneRatio
                             val lockThresholdPx = bgRadius * lockThreshold
 
-                            if (canLockState) {
-                                isLocked = true
-                                canLockState = false
-                                val lockPosition = Offset(centerPoint.x, 0f)
-                                updateJoystickState(
-                                    position = lockPosition,
-                                    centerPoint = centerPoint,
-                                    deadZoneRadius = deadZoneRadius,
-                                    lockThresholdPx = lockThresholdPx,
-                                    eventHandler = eventHandler
-                                )
-                            } else {
-                                canLockState = false
-                                isLocked = false
-                                updateJoystickState(
-                                    position = centerPoint,
-                                    centerPoint = centerPoint,
-                                    deadZoneRadius = deadZoneRadius,
-                                    lockThresholdPx = lockThresholdPx,
-                                    eventHandler = eventHandler
-                                )
-                            }
+                            canLockState = false
+                            isLocked = false
+                            lastDragPosition = Offset.Zero
+                            updateJoystickState(
+                                position = centerPoint,
+                                centerPoint = centerPoint,
+                                deadZoneRadius = deadZoneRadius,
+                                lockThresholdPx = lockThresholdPx,
+                                eventHandler = eventHandler
+                            )
 
                             activePointer = null
                             onReleasePointer(pointerId)
