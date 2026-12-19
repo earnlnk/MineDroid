@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle ambient emerald halo inside the 66dp adaptive safe zone -->
+    <path
+        android:pathData="M54,22.5 L81.28,38.25 L81.28,69.75 L54,85.5 L26.72,69.75 L26.72,38.25 Z"
+        android:fillColor="#00FF89"
+        android:fillAlpha="0.09" />
+
+    <!-- Outer dark-glass isometric voxel shell: Top face -->
+    <path
+        android:pathData="M54,27 L77.38,40.5 L54,54 L30.62,40.5 Z"
+        android:fillColor="#003B20"
+        android:fillAlpha="0.92" />
+
+    <!-- Outer dark-glass isometric voxel shell: Left face -->
+    <path
+        android:pathData="M30.62,40.5 L54,54 L54,81 L30.62,67.5 Z"
+        android:fillColor="#002413"
+        android:fillAlpha="0.96" />
+
+    <!-- Outer dark-glass isometric voxel shell: Right face -->
+    <path
+        android:pathData="M54,54 L77.38,40.5 L77.38,67.5 L54,81 Z"
+        android:fillColor="#001A0E"
+        android:fillAlpha="0.98" />
+
+    <!-- Subtle translucent glass sheen across the upper-left quadrant -->
+    <path
+        android:pathData="M54,27 L77.38,40.5 L54,54 L30.62,40.5 Z"
+        android:fillColor="#00FF89"
+        android:fillAlpha="0.14" />
+
+    <!-- Recessed inner dark-glass facets for subtle depth -->
+    <path
+        android:pathData="M54,32.4 L72.7,43.2 L54,54 L35.3,43.2 Z"
+        android:fillColor="#001A0E"
+        android:fillAlpha="0.45" />
+    <path
+        android:pathData="M35.3,43.2 L54,54 L54,75.6 L35.3,64.8 Z"
+        android:fillColor="#001A0E"
+        android:fillAlpha="0.55" />
+    <path
+        android:pathData="M54,54 L72.7,43.2 L72.7,64.8 L54,75.6 Z"
+        android:fillColor="#000D07"
+        android:fillAlpha="0.65" />
+
+    <!-- Outer shell rim edge stroke -->
+    <path
+        android:pathData="M54,27 L77.38,40.5 L77.38,67.5 L54,81 L30.62,67.5 L30.62,40.5 Z"
+        android:strokeColor="#00FF89"
+        android:strokeAlpha="0.55"
+        android:strokeWidth="1.2"
+        android:strokeLineJoin="round" />
+
+    <!-- Specular hairline along outer top-left and top-right glass bevel -->
+    <path
+        android:pathData="M30.62,40.5 L54,27 L77.38,40.5"
+        android:strokeColor="#99FFD0"
+        android:strokeAlpha="0.72"
+        android:strokeWidth="0.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Inner shell structural Y-ribs -->
+    <path
+        android:pathData="M30.62,40.5 L54,54 L77.38,40.5 M54,54 L54,81"
+        android:strokeColor="#00FF89"
+        android:strokeAlpha="0.28"
+        android:strokeWidth="0.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Inner floating emerald-mint voxel core: Top face -->
+    <path
+        android:pathData="M54,38.5 L67.42,46.25 L54,54 L40.58,46.25 Z"
+        android:fillColor="#00FF89" />
+
+    <!-- Inner floating emerald-mint voxel core: Left face -->
+    <path
+        android:pathData="M40.58,46.25 L54,54 L54,69.5 L40.58,61.75 Z"
+        android:fillColor="#00B864" />
+
+    <!-- Inner floating emerald-mint voxel core: Right face -->
+    <path
+        android:pathData="M54,54 L67.42,46.25 L67.42,61.75 L54,69.5 Z"
+        android:fillColor="#006636" />
+
+    <!-- Voxel grass-cap overhang accent on left and right faces -->
+    <path
+        android:pathData="M40.58,46.25 L54,54 L54,58.6 L40.58,50.85 Z"
+        android:fillColor="#00E079"
+        android:fillAlpha="0.85" />
+    <path
+        android:pathData="M54,54 L67.42,46.25 L67.42,50.85 L54,58.6 Z"
+        android:fillColor="#009450"
+        android:fillAlpha="0.85" />
+
+    <!-- Inner top facet specular diamond -->
+    <path
+        android:pathData="M54,40.44 L64.07,46.25 L54,52.06 L43.93,46.25 Z"
+        android:fillColor="#99FFD0"
+        android:fillAlpha="0.38" />
+
+    <!-- Crisp specular Y-ridge highlight on inner voxel core -->
+    <path
+        android:pathData="M40.58,46.25 L54,54 L67.42,46.25 M54,54 L54,69.5"
+        android:strokeColor="#99FFD0"
+        android:strokeAlpha="0.92"
+        android:strokeWidth="1.0"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Inner voxel outer edge hairline -->
+    <path
+        android:pathData="M54,38.5 L67.42,46.25 L67.42,61.75 L54,69.5 L40.58,61.75 L40.58,46.25 Z"
+        android:strokeColor="#99FFD0"
+        android:strokeAlpha="0.65"
+        android:strokeWidth="0.7"
+        android:strokeLineJoin="round" />
+
+</vector>

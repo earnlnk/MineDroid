@@ -1,0 +1,230 @@
+{
+  "info": {
+    "name": {
+      "default": "MineDroid Minimal (Gamepad / KB+M)",
+      "matchQueue": []
+    },
+    "author": {
+      "default": "MineDroid",
+      "matchQueue": []
+    },
+    "description": {
+      "default": "Ultra-minimal translucent corner buttons (Pause, Chat, Inventory, Hide GUI) for players using physical keyboard/mouse or SDL3 gamepads.",
+      "matchQueue": []
+    },
+    "versionCode": 1,
+    "versionName": "1.0"
+  },
+  "layers": [
+    {
+      "name": "minimal_corners",
+      "uuid": "7753ba6283dc",
+      "hide": false,
+      "hideWhenMouse": false,
+      "hideWhenGamepad": false,
+      "visibilityType": "always",
+      "normalButtons": [
+        {
+          "text": {
+            "default": "Esc",
+            "matchQueue": []
+          },
+          "uuid": "f3cd5172216c4d7abd",
+          "position": {
+            "x": 180,
+            "y": 200
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 1250,
+            "heightPercentage": 820,
+            "widthReference": "screen_height",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "30b86d32931f",
+          "textAlignment": "Center",
+          "textBold": false,
+          "textItalic": false,
+          "textUnderline": false,
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_ESCAPE"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "T",
+            "matchQueue": []
+          },
+          "uuid": "2ada84c040ff4ef0bf",
+          "position": {
+            "x": 1020,
+            "y": 200
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 1050,
+            "heightPercentage": 820,
+            "widthReference": "screen_height",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "30b86d32931f",
+          "textAlignment": "Center",
+          "textBold": false,
+          "textItalic": false,
+          "textUnderline": false,
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_T"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "F1",
+            "matchQueue": []
+          },
+          "uuid": "5a1dfc074c8041be84",
+          "position": {
+            "x": 9820,
+            "y": 200
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 1150,
+            "heightPercentage": 820,
+            "widthReference": "screen_height",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "30b86d32931f",
+          "textAlignment": "Center",
+          "textBold": false,
+          "textItalic": false,
+          "textUnderline": false,
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_F1"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        },
+        {
+          "text": {
+            "default": "E",
+            "matchQueue": []
+          },
+          "uuid": "25e440cc313242af8e",
+          "position": {
+            "x": 9820,
+            "y": 9720
+          },
+          "buttonSize": {
+            "type": "percentage",
+            "widthDp": 50.0,
+            "heightDp": 50.0,
+            "widthPercentage": 1200,
+            "heightPercentage": 920,
+            "widthReference": "screen_height",
+            "heightReference": "screen_height"
+          },
+          "buttonStyle": "30b86d32931f",
+          "textAlignment": "Center",
+          "textBold": false,
+          "textItalic": false,
+          "textUnderline": false,
+          "visibilityType": "always",
+          "clickEvents": [
+            {
+              "type": "key",
+              "key": "GLFW_KEY_E"
+            }
+          ],
+          "isSwipple": false,
+          "isPenetrable": false,
+          "isToggleable": false
+        }
+      ],
+      "textBoxes": [],
+      "joystickButtons": []
+    }
+  ],
+  "styles": [
+    {
+      "name": "Minimal Glass",
+      "uuid": "30b86d32931f",
+      "animateSwap": true,
+      "commonStyle": true,
+      "lightStyle": {
+        "alpha": 0.58,
+        "pressedAlpha": 0.95,
+        "backgroundColor": 1493897744,
+        "pressedBackgroundColor": 3422617481,
+        "contentColor": 3657433087,
+        "pressedContentColor": 4278459666,
+        "borderWidth": 1,
+        "pressedBorderWidth": 2,
+        "borderColor": 872415231,
+        "pressedBorderColor": 4278255497,
+        "borderRadius": {
+          "topStart": 14.0,
+          "topEnd": 14.0,
+          "bottomEnd": 14.0,
+          "bottomStart": 14.0
+        },
+        "pressedBorderRadius": {
+          "topStart": 14.0,
+          "topEnd": 14.0,
+          "bottomEnd": 14.0,
+          "bottomStart": 14.0
+        }
+      },
+      "darkStyle": {
+        "alpha": 0.58,
+        "pressedAlpha": 0.95,
+        "backgroundColor": 1493897744,
+        "pressedBackgroundColor": 3422617481,
+        "contentColor": 3657433087,
+        "pressedContentColor": 4278459666,
+        "borderWidth": 1,
+        "pressedBorderWidth": 2,
+        "borderColor": 872415231,
+        "pressedBorderColor": 4278255497,
+        "borderRadius": {
+          "topStart": 14.0,
+          "topEnd": 14.0,
+          "bottomEnd": 14.0,
+          "bottomStart": 14.0
+        },
+        "pressedBorderRadius": {
+          "topStart": 14.0,
+          "topEnd": 14.0,
+          "bottomEnd": 14.0,
+          "bottomStart": 14.0
+        }
+      }
+    }
+  ],
+  "joystickStyles": [],
+  "editorVersion": 12
+}
