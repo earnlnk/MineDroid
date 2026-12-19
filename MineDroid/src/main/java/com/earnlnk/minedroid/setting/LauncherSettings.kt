@@ -51,7 +51,7 @@ object LauncherSettings : SettingsRegistry() {
     /**
      * 启动器UI深色主题 (defaults to AMOLED dark mode)
      */
-    val launcherDarkMode = enumSetting("launcherDarkMode", DarkMode.Dark)
+    val launcherDarkMode = enumSetting("launcherDarkMode", DarkMode.Enable)
 
     /**
      * 启动器语言
